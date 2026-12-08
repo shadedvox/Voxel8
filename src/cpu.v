@@ -367,24 +367,25 @@ module cpu ( input clk , input rstn , input wire [15:0] rstvec , input [7:0] rd 
             7'd7  : msg = 8'h0D;
             7'd8  : msg = 8'h0A;
 
-            7'd64 : msg = 8'h54;
-            7'd65 : msg = 8'h65;
-            7'd66 : msg = 8'h73;
-            7'd67 : msg = 8'h73;
-            7'd68 : msg = 8'h38;
-            7'd69 : msg = 8'h76;
-            7'd70 : msg = 8'h31;
-            7'd71 : msg = 8'h2F;
-            7'd72 : msg = 8'h56;
-            7'd73 : msg = 8'h6F;
-            7'd74 : msg = 8'h78;
-            7'd75 : msg = 8'h2F;
-            7'd76 : msg = 8'h41;
-            7'd77 : msg = 8'h74;
-            7'd78 : msg = 8'h43;
-            7'd79 : msg = 8'h68;
-            7'd80 : msg = 8'h0D;
-            7'd81 : msg = 8'h0A;
+            7'd64 : msg = 8'h56; // 'V'
+            7'd65 : msg = 8'h6F; // 'o'
+            7'd66 : msg = 8'h78; // 'x'
+            7'd67 : msg = 8'h65; // 'e'
+            7'd68 : msg = 8'h6C; // 'l'
+            7'd69 : msg = 8'h38; // '8'
+            7'd70 : msg = 8'h76; // 'v'
+            7'd71 : msg = 8'h31; // '1'
+            7'd72 : msg = 8'h2F; // '/'
+            7'd73 : msg = 8'h56; // 'V'
+            7'd74 : msg = 8'h6F; // 'o'
+            7'd75 : msg = 8'h78; // 'x'
+            7'd76 : msg = 8'h2F; // '/'
+            7'd77 : msg = 8'h41; // 'A'
+            7'd78 : msg = 8'h74; // 't'
+            7'd79 : msg = 8'h43; // 'C'
+            7'd80 : msg = 8'h68; // 'h'
+            7'd81 : msg = 8'h0D; // '\r'
+            7'd82 : msg = 8'h0A; // '\n'
             default: msg = 8'h00;
         endcase
         mul_cmd = (s == MDST) && (ir == OP_MUL);
