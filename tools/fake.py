@@ -7,4 +7,3 @@ s.write(b'\x06')
 s.write(b'BOOT\r\n>')
 while True:
     s.write(s.read(1))
-EOF

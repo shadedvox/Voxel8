@@ -155,7 +155,6 @@ def phx(sp):
 
 
 def wr(s, b, cd):
-    """Write bytes, optional per-byte delay. Returns False on port failure."""
     try:
         if cd > 0:
             for x in b:

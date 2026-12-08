@@ -1,5 +1,25 @@
-LDI A, 0x0A    ; Load 10 into A
-LDI B, 0x00    ; Load 0 into B
-DIV            ; Hardware should trap, abort, and TX "DIV0"
-EXEC
+LDI A, 10
+CALL FIB
+ST 0xFF02
+ST 0xFF00
 HLT
+
+FIB:
+CMPI 2
+JLT FIB_RET
+PUSH A
+DEC A
+CALL FIB
+MOV B, A
+POP A
+ADDI -2
+MOV H, A
+MOV A, B
+PUSH A
+MOV A, H
+CALL FIB
+MOV B, A
+POP A
+ADD
+FIB_RET:
+RET

@@ -91,6 +91,10 @@ if __name__ == "__main__":
     src = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else src.rsplit(".", 1)[0] + ".hex"
     data = assemble(src)
-    with open(out, "w") as f:
-        for b in data:
-            f.write(f"{b:02X}\n")
+    if out.endswith(".bin"):
+        with open(out, "wb") as f:
+            f.write(bytes(data))
+    else:
+        with open(out, "w") as f:
+            for b in data:
+                f.write(f"{b:02X}\n")
