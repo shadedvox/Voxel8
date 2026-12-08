@@ -11,7 +11,7 @@ module systb();
     wire [7:0] uio_out;
     wire [7:0] uio_oe;
 
-    tt_um_Tessera8 uut (
+    tt_um_Voxel8 uut (
         .ui_in  (ui_in),
         .uo_out (uo_out),
         .uio_in (uio_in),

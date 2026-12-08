@@ -4,7 +4,7 @@ from cocotb.triggers import ClockCycles
 
 @cocotb.test()
 async def test_cpu_smoke(dut):
-    dut._log.info("Tessera-8 smoke test - Pray to God")
+    dut._log.info("Voxel8 smoke test - Pray to God")
 
     clock = Clock(dut.clk, 20, unit="ns")
     cocotb.start_soon(clock.start())

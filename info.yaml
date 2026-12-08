@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "Tessera-8"      # Project title
+  title:        "Voxel8"      # Project title
   author:       "Atharva Chauhan"      # Your name
   discord:      "shaded_vox"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "8-bit CPU with hardware multiply and divide, 512-byte SRAM, UART program loader"      # One line description of what your project does
@@ -11,7 +11,7 @@ project:
   tiles: "3x4"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_Tessera8"
+  top_module:  "tt_um_Voxel8"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.

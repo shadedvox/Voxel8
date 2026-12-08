@@ -27,8 +27,8 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_Tessera8 with your module name:
-  tt_um_Tessera8 user_project (
+  // Replace tt_um_Voxel8 with your module name:
+  tt_um_Voxel8 user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
