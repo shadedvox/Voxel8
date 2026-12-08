@@ -157,15 +157,12 @@ Software-sequenced I2C master using open-drain signaling on `uio[1:0]` (external
    ```
 5. The chip replies with `0x06`, drives `uo[1]` low, and runs from `0x0000`. UART output appears on `uo[0]`, and `HLT` drives `uo[1]` high again.
 
-### RTL Simulation (`systb` & Cocotb)
+### RTL Simulation (`systb`)
 
 ```bash
 # Assemble hex image and run system testbench
 python3 tools/asm.py tools/prog.asm test/p.hex
 iverilog -g2012 -s systb -o test/systb.vvp test/systb.v src/*.v && vvp test/systb.vvp
-
-# Run Tiny Tapeout cocotb testbench
-make -C test
 ```
 
 ---
