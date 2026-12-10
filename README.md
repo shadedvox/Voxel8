@@ -1,6 +1,6 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Voxel8 (`tt_um_voxel8`)
+# Voxel8
 
 Voxel8 is a small programmable 8-bit CPU designed for Tiny Tapeout. Programs are written on a PC, assembled via `tools/asm.py`, and streamed over a serial (UART) link into on-chip SRAM. The processor includes an 8-bit hardware multiplier and divider, 512 bytes of SRAM for code, data, and stack, and memory-mapped peripherals (GPIO, timer with PWM, SPI master, and I2C master).
 
@@ -225,6 +225,34 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 
 - **Current:** Single `512x8` GF180MCU SRAM macro (`512 B` total on-chip memory).
 - **In Progress:** Integrating a second `512x8` SRAM macro to expand on-chip memory to 1 KB.
+
+## FPGA Testing
+All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.
+
+### UART Testing
+I ran my legacy `div_by_0` program after a lot of UART debugging, and it worked. Every test that followed depended on this step to confirm that the CPU could respond properly.
+![](docs/uart.png)
+
+### ALU Testing
+With UART running, I tested a basic arithmetic problem (`25 + 40 - 12`), and the CPU solved it flawlessly, which I am very proud of (`0x35` is hexadecimal for `53`).
+![](docs/alu.png)
+
+### SPI Testing
+Next, I tested the SPI master. The first test verified the SPI clock divider and status registers by writing different values and reading them back. The expected UART output was `0007ff01050405`, representing divider values `0x00`, `0x07`, and `0xFF`, followed by SPI status values `0x01`, `0x05`, `0x04`, and `0x05`. This confirmed register read/write functionality and basic SPI status reporting.
+![](docs/spi2.png)
+
+Next, I tested whether the SPI controller could receive data through its MISO input pin (`uio[4]`). With MISO held LOW, the received byte was `0x00` (`00000000`); with MISO held HIGH, it was `0xFF` (`11111111`). This verified that the controller can sample the MISO pin and convert its input into an 8-bit received value.
+![](docs/spi1.png)
+
+With an online FPGA and no slave device, this was all I could manage.
+
+### I2C Testing
+Next, I tested the I2C controller's START and STOP operations by enabling I2C and reading the status register at `0xFF21` after each operation. Both returned `0x01`, indicating that I2C was enabled, the controller was not busy, and no ACK error occurred. This was all I could do without a physical board or a slave device.
+![](docs/i2c.png)
+
+### PWM Testing
+I configured the timer with `TOP = 19`, `Compare = 10`, `Prescaler = 0`, and `Control = 3` to enable PWM at an approximately 50% duty cycle. Observing the PWM signal on `uo_out[7]` confirmed that the output successfully toggles HIGH and LOW.
+![](docs/pwm.png)
 
 ## External Hardware
 
