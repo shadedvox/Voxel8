@@ -66,10 +66,10 @@ module systb();
     integer i;
     integer fd;
     integer plen;
-    reg [7:0] prog [0:511];
+    reg [7:0] prog [0:1023];
 
     initial begin
-        #100_000_000;
+        #300_000_000;
         $display("\n--- TIMEOUT: CPU never halted ---");
         $finish;
     end
@@ -90,7 +90,7 @@ module systb();
         $readmemh("test/p.hex" , prog);
 
         plen = 0;
-        while (plen < 512 && (^prog[plen] !== 1'bx)) plen = plen + 1;
+        while (plen < 1024 && (^prog[plen] !== 1'bx)) plen = plen + 1;
 
         ena = 1;
         ui_in = 8'b00000011;

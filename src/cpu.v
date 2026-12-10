@@ -33,7 +33,7 @@ module cpu ( input clk , input rstn , input wire [15:0] rstvec , input [7:0] rd 
         if (~rstn) begin
             s <= F0;
             pc <= rstvec;
-            sp <= 16'h01FF;
+            sp <= 16'h03FF;
             ra <= 8'b0;
             rb <= 8'b0;
             rh <= 8'b0;

@@ -1,7 +1,7 @@
 `default_nettype none
 module uart_loader ( input clk , input rstn ,
     input rxr , input txr , input [7:0] rxd , output reg rxack , output reg txs , output reg [7:0] txd,
-    output reg lda , output reg mwe , output reg [8:0] maddr , output reg [7:0] mwd);
+    output reg lda , output reg mwe , output reg [9:0] maddr , output reg [7:0] mwd);
 
     localparam [2:0] W = 3'd0 , LENLO = 3'd1 , LENHI = 3'd2 , RCV = 3'd3 , SACK = 3'd4 , DONE = 3'd5;
 
@@ -61,10 +61,10 @@ module uart_loader ( input clk , input rstn ,
 
     always @(*) begin
         mwd = rxd;
-        maddr = bc[8:0];
+        maddr = bc[9:0];
         txd = 8'h06;
         rxack = (rxr && (s == W || s == LENLO || s == LENHI || s == RCV)) ? 1'b1 : 1'b0;
-        mwe = (rxr && (s == RCV) && (bc[15:9] == 7'd0)) ? 1'b1 : 1'b0;
+        mwe = (rxr && (s == RCV) && (bc[15:10] == 6'd0)) ? 1'b1 : 1'b0;
         txs = (txr && (s == SACK)) ? 1'b1 : 1'b0;
     end
 

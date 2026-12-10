@@ -18,7 +18,7 @@ module tt_um_Voxel8 (
     wire        c_halt;
 
     wire [7:0]  bc_rd;
-    wire [8:0]  bs_addr;
+    wire [9:0]  bs_addr;
     wire        bs_we;
     wire        bs_ena;
     wire [7:0]  bs_wd;
@@ -57,7 +57,7 @@ module tt_um_Voxel8 (
     wire [7:0]  ul_txd;
     wire [7:0]  ul_mwd;
     wire        ul_mwe;
-    wire [8:0]  ul_maddr;
+    wire [9:0]  ul_maddr;
 
     wire [7:0]  g_rd;
     wire [7:0]  g_otp;
@@ -265,7 +265,7 @@ module tt_um_Voxel8 (
         .spi_en(sp_en)
     );
 
-    wire _unused = &{ena, ui_in, c_addr[15:9], g_otp[7:6], 1'b0};
+    wire _unused = &{ena, ui_in, c_addr[15:10], g_otp[7:6], 1'b0};
 
 endmodule
 `default_nettype wire

@@ -45,8 +45,12 @@
         ]
       },
       "instances": {
-        "sr.u_sram": {
-          "location": [45,45],
+        "sr.u_sram0": {
+          "location": [40,30],
+          "orientation": "N"
+        },
+        "sr.u_sram1": {
+          "location": [580,30],
           "orientation": "N"
         }
       }
@@ -59,9 +63,13 @@
   "PDN_CONNECT_MACROS_TO_GRID": true,
   "PDN_ENABLE_GLOBAL_CONNECTIONS": true,
   "PDN_MACRO_CONNECTIONS": [
-    "sr.u_sram VDD VSS VDD VSS"
+    "sr.u_sram0 VPWR VGND VDD VSS",
+    "sr.u_sram1 VPWR VGND VDD VSS"
   ],
-  "FP_PDN_MACRO_HOOKS": "sr.u_sram VDD VSS VDD VSS",
+  "FP_PDN_MACRO_HOOKS": [
+    "sr.u_sram0 VPWR VGND VDD VSS",
+    "sr.u_sram1 VPWR VGND VDD VSS"
+  ],
   "PDN_CFG": "dir::pdn_cfg.tcl",
   "meta": {
     "flow": "Classic"

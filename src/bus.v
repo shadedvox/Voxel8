@@ -2,7 +2,7 @@
     module bus (
         input clk, input rstn,
         input [15:0] c_addr, input c_rdr, input c_wdr, input [7:0] c_wd, output [7:0] c_rd,
-        input [7:0] s_rd, output reg [8:0] s_addr, output reg s_we, output reg s_ena, output reg [7:0] s_wd,
+        input [7:0] s_rd, output reg [9:0] s_addr, output reg s_we, output reg s_ena, output reg [7:0] s_wd,
         input u_txr, input u_rxr, input [7:0] u_rxd, output reg u_txs, output reg [7:0] u_txd, output reg u_rxack,
         input [7:0] g_rd, output reg g_we, output reg [3:0] g_addr, output reg [7:0] g_wd,
         input [7:0] t_rd, output reg t_we, output reg [3:0] t_addr, output reg [7:0] t_wd,
@@ -18,7 +18,7 @@
             u_txs = 1'b0;
             u_rxack = 1'b0;
             g_we = 1'b0;
-            s_addr = 9'b0;
+            s_addr = 10'b0;
             s_wd = 8'b0;
             u_txd = 8'b0;
             g_addr = 4'b0; 
@@ -33,10 +33,10 @@
             spi_addr = 4'b0; 
             spi_wd  = 8'b0;
 
-            if (c_addr[15:9] == 7'd0) begin
+            if (c_addr[15:10] == 6'd0) begin
                 s_ena = c_rdr | c_wdr;
                 s_we = c_wdr;
-                s_addr = c_addr[8:0];
+                s_addr = c_addr[9:0];
                 s_wd = c_wd;
             end
             if (c_addr[15:8] == 8'hFF) begin
@@ -77,7 +77,7 @@
                 mmio_rd <= 8'b0;
             end
             else begin
-                ex_s <= (c_addr[15:9] == 7'd0);
+                ex_s <= (c_addr[15:10] == 6'd0);
                 casez (c_addr)
                     16'hFF00 : mmio_rd <= u_rxd;
                     16'hFF01 : mmio_rd <= {6'b0, u_txr, u_rxr};

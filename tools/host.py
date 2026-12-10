@@ -9,8 +9,8 @@ from datetime import datetime
 
 import serial
 
-MAXR = 512
-SAFE = 448
+MAXR = 1024
+SAFE = 960
 
 
 class Dp:
