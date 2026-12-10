@@ -19,6 +19,7 @@ ifneq ($(GATES),yes)
 # RTL simulation: use the official GF180 functional/timing SRAM models.
 SIM_BUILD = sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+COMPILE_ARGS += -DUSE_GF180_SRAM
 
 else
 

@@ -1,25 +1,75 @@
-LDI A, 10
-CALL FIB
+; Phase 1: Write unique pattern (L ^ H ^ 0x5A) across 0x0080..0x03FF (896 bytes)
+LDI H, 0x00
+LDI L, 0x80
+FILL_LOOP:
+MOV A, L
+MOV B, H
+XOR
+LDI B, 0x5A
+XOR
+ST HL
+INC HL
+MOV A, H
+CMPI 0x04
+JNZ FILL_LOOP
+
+; Phase 2: Read back 0x0080..0x03FF and verify every byte
+LDI H, 0x00
+LDI L, 0x80
+CHK_LOOP:
+MOV A, L
+MOV B, H
+XOR
+LDI B, 0x5A
+XOR
+MOV B, A
+LD HL
+CMP
+JNZ FAIL
+INC HL
+MOV A, H
+CMPI 0x04
+JNZ CHK_LOOP
+
+; Phase 3: Stack boundary test across 0x03FF -> 0x0180 (384 pushes & pops)
+LDI H, 0x01
+LDI L, 0x80
+SP_PUSH:
+MOV A, L
+PUSH A
+DEC HL
+MOV A, H
+CMPI 0x00
+JNZ SP_PUSH
+MOV A, L
+CMPI 0x00
+JNZ SP_PUSH
+
+LDI H, 0x00
+LDI L, 0x01
+SP_POP:
+POP A
+MOV B, L
+CMP
+JNZ FAIL
+INC HL
+MOV A, H
+CMPI 0x01
+JNZ SP_POP
+MOV A, L
+CMPI 0x81
+JNZ SP_POP
+
+PASS:
+LDI A, 0x3F
 ST 0xFF02
+LDI A, 0x50       ; 'P' for Pass
 ST 0xFF00
 HLT
 
-FIB:
-CMPI 2
-JLT FIB_RET
-PUSH A
-DEC A
-CALL FIB
-MOV B, A
-POP A
-ADDI -2
-MOV H, A
-MOV A, B
-PUSH A
-MOV A, H
-CALL FIB
-MOV B, A
-POP A
-ADD
-FIB_RET:
-RET
+FAIL:
+LDI A, 0x00
+ST 0xFF02
+LDI A, 0x46       ; 'F' for Fail
+ST 0xFF00
+HLT
