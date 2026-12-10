@@ -1,7 +1,8 @@
 name: gds
 
 on:
-  push:
+  push: 
+    branches: none
   workflow_dispatch:
 
 jobs:
