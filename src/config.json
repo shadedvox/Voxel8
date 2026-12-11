@@ -56,6 +56,20 @@
           "orientation": "N"
         }
       }
+    },
+    "voxel8_art": {
+      "gds": [
+        "dir::macros/art/voxel8_art.gds"
+      ],
+      "lef": [
+        "dir::macros/art/voxel8_art.lef"
+      ],
+      "instances": {
+        "arty": {
+          "location": [790,550],
+          "orientation": "N"
+        }
+      }
     }
   },
   "VERILOG_DEFINES": [
@@ -83,8 +97,8 @@
   "MAGIC_DRC_MAGLEFS": [
     "dir::macros/maglef/gf180mcu_fd_ip_sram__sram512x8m8wm1.mag"
   ],
-  "MAGIC_EXT_USE_GDS": false,
-  "MAGIC_EXT_ABSTRACT": true,
+  "MAGIC_EXT_USE_GDS": true,
+  "MAGIC_EXT_ABSTRACT": false,
   "ERROR_ON_MAGIC_DRC": false,
   "ERROR_ON_ILLEGAL_OVERLAPS": false,
   "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout"
