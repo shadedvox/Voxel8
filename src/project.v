@@ -1,10 +1,8 @@
 `default_nettype none
-/*
+
 (* blackbox *)
-(* keep *)
 module voxel8_art;
 endmodule
-*/
 
 module tt_um_Voxel8 (
     input  wire [7:0] ui_in,
@@ -270,10 +268,10 @@ module tt_um_Voxel8 (
         .csn(sp_csn),
         .spi_en(sp_en)
     );
-/*
+
     (* keep *)
     voxel8_art arty ();
-*/
+
     wire _unused = &{ena, ui_in, c_addr[15:10], g_otp[7:6], 1'b0};
 
 endmodule
