@@ -7,7 +7,7 @@
   "LINTER_INCLUDE_PDK_MODELS": 1,
   "CLOCK_PORT": "clk",
   "RUN_KLAYOUT_XOR": 0,
-  "RUN_KLAYOUT_DRC": 0,
+  "RUN_KLAYOUT_DRC": 1,
   "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
   "TOP_MARGIN_MULT": 1,
   "BOTTOM_MARGIN_MULT": 1,
@@ -22,6 +22,8 @@
   "FP_PDN_MULTILAYER": 0,
   "MAGIC_DEF_LABELS": 0,
   "MAGIC_WRITE_LEF_PINONLY": 1,
+  "IGNORE_DISCONNECTED_MODULES": ["voxel8_art", "arty"],
+  "ERROR_ON_DISCONNECTED_PINS": false,
   "MACROS": {
     "gf180mcu_fd_ip_sram__sram512x8m8wm1": {
       "gds": [
@@ -54,6 +56,20 @@
           "orientation": "N"
         }
       }
+    },
+    "voxel8_art": {
+      "gds": [
+        "dir::macros/art/voxel8_art.gds"
+      ],
+      "lef": [
+        "dir::macros/art/voxel8_art.lef"
+      ],
+      "instances": {
+        "arty": {
+          "location": [790,550],
+          "orientation": "N"
+        }
+      }
     }
   },
   "VERILOG_DEFINES": [
@@ -83,7 +99,7 @@
   ],
   "MAGIC_EXT_USE_GDS": false,
   "MAGIC_EXT_ABSTRACT": true,
-  "ERROR_ON_MAGIC_DRC": false,
+  "ERROR_ON_MAGIC_DRC": true,
   "ERROR_ON_ILLEGAL_OVERLAPS": false,
   "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout"
 }
