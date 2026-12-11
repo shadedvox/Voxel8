@@ -56,20 +56,6 @@
           "orientation": "N"
         }
       }
-    },
-    "voxel8_art": {
-      "gds": [
-        "dir::macros/art/voxel8_art.gds"
-      ],
-      "lef": [
-        "dir::macros/art/voxel8_art.lef"
-      ],
-      "instances": {
-        "arty": {
-          "location": [790,550],
-          "orientation": "N"
-        }
-      }
     }
   },
   "VERILOG_DEFINES": [
