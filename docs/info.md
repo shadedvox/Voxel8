@@ -9,7 +9,7 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Voxel8 is a small programmable CPU. An assembly program is written on a PC, converted to machine code via `asm.py`, and then sent to the CPU over UART. The CPU features hardware multiply and divide, 512 bytes of SRAM for code, data, and stack, and several peripherals: GPIO, a timer with PWM, an SPI master, and an I2C master. The chip runs at 25 MHz and occupies 3x4 tiles.
+Voxel8 is a small programmable CPU. An assembly program is written on a PC, converted to machine code via `asm.py`, and then sent to the CPU over UART. The CPU features hardware multiply and divide, 1024 bytes of SRAM for code, data, and stack, and several peripherals: GPIO, a timer with PWM, an SPI master, and an I2C master. The chip runs at 25 MHz and occupies 3x4 tiles.
 
 Refer to `isa.txt` for the full instruction set.
 
@@ -70,8 +70,6 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 ## Chip layout
 
 ![](layout.png)
-
-Currently, I am working on adding a second 512x8 SRAM macro for a total of 1 KB of on-chip SRAM.
 
 ## FPGA Testing
 All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.

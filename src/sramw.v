@@ -10,7 +10,7 @@ module sramw (
 
 `ifdef USE_GF180_SRAM
     wire [7:0] rd0, rd1;
-    reg addr9 = 1'b0;
+    reg addr9;
     always @(posedge clk)
         addr9 <= ena ? addr[9] : addr9;
 

@@ -2,7 +2,7 @@
 
 # Voxel8
 
-Voxel8 is a small programmable 8-bit CPU designed for Tiny Tapeout. Programs are written on a PC, assembled via `tools/asm.py`, and streamed over a serial (UART) link into on-chip SRAM. The processor includes an 8-bit hardware multiplier and divider, 512 bytes of SRAM for code, data, and stack, and memory-mapped peripherals (GPIO, timer with PWM, SPI master, and I2C master).
+Voxel8 is a small programmable 8-bit CPU designed for Tiny Tapeout. Programs are written on a PC, assembled via `tools/asm.py`, and streamed over a serial (UART) link into on-chip SRAM. The processor includes an 8-bit hardware multiplier and divider, 1024 bytes of SRAM for code, data, and stack, and memory-mapped peripherals (GPIO, timer with PWM, SPI master, and I2C master).
 
 The design runs at 25 MHz on a 3x4 Tiny Tapeout tile footprint. Refer to `isa.txt` for full encoding details.
 
@@ -12,7 +12,7 @@ The design runs at 25 MHz on a 3x4 Tiny Tapeout tile footprint. Refer to `isa.tx
 
 - **CPU core:** Multi-cycle, single clock (`25 MHz`), single reset, no interrupts. Registers: `A`, `B`, `H`, `L` (8-bit), `SP` and `PC` (16-bit), flags `Z`, `C`, `N`, `V`. `H:L` operates as a 16-bit memory pointer.
 - **ALU, multiplier, divider:** Addition, subtraction, bitwise logic, shifts, and signed arithmetic. `MUL` and `DIV` are 8-bit operations taking 8 cycles each.
-- **SRAM:** Single `512 x 8` macro mapped to `0x0000`–`0x01FF`.
+- **SRAM:** Two `512 x 8` macro mapped to `0x0000`-`0x01FF` & `0x0200`-`0x3FF`, muxed together.
 - **UART loader:** Holds the CPU in reset after power-up/reset, receives a program image over UART, writes it into SRAM starting at `0x0000`, and releases the CPU.
 - **UART:** 8N1 framing with baud rate selected via two strap pins (`ui[2:1]`).
 - **Peripherals:** Memory-mapped GPIO, timer/PWM, SPI master, and I2C master.
@@ -26,7 +26,7 @@ After reset, the CPU is held in reset (`uo[1]` high) while the UART loader waits
 
 1. Send sync byte `0xA5` (any bytes received prior to `0xA5` are ignored).
 2. Send program length in bytes as a 2-byte little-endian integer (low byte first).
-3. Send the program bytes, which are written sequentially into SRAM starting at `0x0000` (bytes beyond 512 are accepted over UART and dropped).
+3. Send the program bytes, which are written sequentially into SRAM starting at `0x0000` (bytes beyond 1024 are accepted over UART and dropped).
 4. The chip replies with `0x06` (`ACK`), drives `uo[1]` low, and starts executing from `0x0000`. A length of `0` returns `0x06` immediately and runs existing SRAM contents.
 
 ---
@@ -223,8 +223,7 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 
 ![](docs/layout.png)
 
-- **Current:** Single `512x8` GF180MCU SRAM macro (`512 B` total on-chip memory).
-- **In Progress:** Integrating a second `512x8` SRAM macro to expand on-chip memory to 1 KB.
+- **Current:** Dual `512x8` GF180MCU SRAM macros (`1024 B` total on-chip memory).
 
 ## FPGA Testing
 All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.
@@ -257,4 +256,4 @@ I configured the timer with `TOP = 19`, `Compare = 10`, `Prescaler = 0`, and `Co
 ## External Hardware
 
 - 3.3 V USB-serial adapter or USB-UART bridge
-- Optional SPI flash on `uio[5:2]`
+- SPI flash on `uio[5:2]`
