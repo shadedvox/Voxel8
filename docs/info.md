@@ -71,7 +71,7 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 
 ## Chip layout
 
-![](layout.jpg)
+![](layout.png)
 
 ## FPGA Testing
 
