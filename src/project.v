@@ -1,6 +1,6 @@
 `default_nettype none
 
-`ifdef USE_GF180_SRAM
+`ifdef USE_SILICON_ART
 (* blackbox *)
 module voxel8_art;
 endmodule
@@ -271,7 +271,7 @@ module tt_um_Voxel8 (
         .spi_en(sp_en)
     );
 
-`ifdef USE_GF180_SRAM
+`ifdef USE_SILICON_ART
     (* keep *)
     voxel8_art arty ();
 `endif
