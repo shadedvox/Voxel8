@@ -14,7 +14,7 @@ The design runs at 25 MHz on a 3x4 Tiny Tapeout tile footprint. Refer to `isa.tx
 
 - **CPU core:** Multi-cycle, single clock (`25 MHz`), single reset, no interrupts. Registers: `A`, `B`, `H`, `L` (8-bit), `SP` and `PC` (16-bit), flags `Z`, `C`, `N`, `V`. `H:L` operates as a 16-bit memory pointer.
 - **ALU, multiplier, divider:** Addition, subtraction, bitwise logic, shifts, and signed arithmetic. `MUL` and `DIV` are 8-bit operations taking 8 cycles each.
-- **SRAM:** Two `512 x 8` macro mapped to `0x0000`-`0x01FF` & `0x0200`-`0x3FF`, muxed together.
+- **SRAM:** Two `512 x 8` macros mapped to `0x0000`–`0x01FF` and `0x0200`–`0x03FF`, muxed together for 1024 bytes total.
 - **UART loader:** Holds the CPU in reset after power-up/reset, receives a program image over UART, writes it into SRAM starting at `0x0000`, and releases the CPU.
 - **UART:** 8N1 framing with baud rate selected via two strap pins (`ui[2:1]`).
 - **Peripherals:** Memory-mapped GPIO, timer/PWM, SPI master, and I2C master.
@@ -22,7 +22,7 @@ The design runs at 25 MHz on a 3x4 Tiny Tapeout tile footprint. Refer to `isa.tx
 
 ### Reset & Boot Sequence
 
-After reset, the CPU is held in reset (`uo[1]` high) while the UART loader waits for an incoming program. Once upload completes, the loader drives `uo[1]` low and releases the CPU with `PC = 0x0000` and `SP = 0x01FF` (stack grows downward). To load a new program, reset the chip.
+After reset, the CPU is held in reset (`uo[1]` high) while the UART loader waits for an incoming program. Once upload completes, the loader drives `uo[1]` low and releases the CPU with `PC = 0x0000` and `SP = 0x03FF` (stack grows downward). To load a new program, reset the chip.
 
 ### UART Loader Protocol
 
@@ -39,7 +39,7 @@ Reads from unmapped addresses return `0x00`.
 
 | Address | Register / Region | Description |
 | :--- | :--- | :--- |
-| `0x0000`–`0x01FF` | SRAM | Unified code, data, and stack (`SP` initializes to `0x01FF`) |
+| `0x0000`–`0x03FF` | SRAM | Unified code, data, and stack (`SP` initializes to `0x03FF`) |
 | `0xFF00` | `UART_DATA` | Read returns received byte and clears RX ready; write transmits a byte |
 | `0xFF01` | `UART_STAT` | Read-only: bit 0 = RX ready, bit 1 = TX ready |
 | `0xFF02` | `GPIO_OUT` | Bits `5:0` drive `uo[7:2]` (bits `7:6` unused) |
@@ -222,31 +222,43 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 ---
 
 ## FPGA Testing
+
 All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.
 
 ### UART Testing
+
 I ran my legacy `div_by_0` program after a lot of UART debugging, and it worked. Every test that followed depended on this step to confirm that the CPU could respond properly.
+
 ![](docs/uart.png)
 
 ### ALU Testing
+
 With UART running, I tested a basic arithmetic problem (`25 + 40 - 12`), and the CPU solved it flawlessly, which I am very proud of (`0x35` is hexadecimal for `53`).
+
 ![](docs/alu.png)
 
 ### SPI Testing
+
 Next, I tested the SPI master. The first test verified the SPI clock divider and status registers by writing different values and reading them back. The expected UART output was `0007ff01050405`, representing divider values `0x00`, `0x07`, and `0xFF`, followed by SPI status values `0x01`, `0x05`, `0x04`, and `0x05`. This confirmed register read/write functionality and basic SPI status reporting.
+
 ![](docs/spi2.png)
 
 Next, I tested whether the SPI controller could receive data through its MISO input pin (`uio[4]`). With MISO held LOW, the received byte was `0x00` (`00000000`); with MISO held HIGH, it was `0xFF` (`11111111`). This verified that the controller can sample the MISO pin and convert its input into an 8-bit received value.
+
 ![](docs/spi1.png)
 
 With an online FPGA and no slave device, this was all I could manage.
 
 ### I2C Testing
+
 Next, I tested the I2C controller's START and STOP operations by enabling I2C and reading the status register at `0xFF21` after each operation. Both returned `0x01`, indicating that I2C was enabled, the controller was not busy, and no ACK error occurred. This was all I could do without a physical board or a slave device.
+
 ![](docs/i2c.png)
 
 ### PWM Testing
+
 I configured the timer with `TOP = 19`, `Compare = 10`, `Prescaler = 0`, and `Control = 3` to enable PWM at an approximately 50% duty cycle. Observing the PWM signal on `uo_out[7]` confirmed that the output successfully toggles HIGH and LOW.
+
 ![](docs/pwm.png)
 
 ## External Hardware
