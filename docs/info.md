@@ -69,7 +69,7 @@ During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) l
 
 ## Chip layout
 
-![](layout.png)
+![](layout.jpg)
 
 ## FPGA Testing
 All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.
