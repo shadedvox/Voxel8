@@ -2,6 +2,8 @@
 
 # Voxel8
 
+![](tools/layout.png)
+
 Voxel8 is a small programmable 8-bit CPU designed for Tiny Tapeout. Programs are written on a PC, assembled via `tools/asm.py`, and streamed over a serial (UART) link into on-chip SRAM. The processor includes an 8-bit hardware multiplier and divider, 1024 bytes of SRAM for code, data, and stack, and memory-mapped peripherals (GPIO, timer with PWM, SPI master, and I2C master).
 
 The design runs at 25 MHz on a 3x4 Tiny Tapeout tile footprint. Refer to `isa.txt` for full encoding details.
@@ -218,12 +220,6 @@ RET
 During the first 7.0 ms, 40 bytes (`A5`, length `25 00`, and 37 program bytes) load over `ui[0]` at 57600 baud (`ui[1]` high), while `uo[1]` (`HALT_LOAD`) stays high holding the CPU in reset and `uo[0]` (`UART_TX`) idles high (`uo_out = 03`). At 7.0 ms, the loader sends ACK (`0x06`) on `uo[0]` and drops `uo[1]` to release the CPU, which runs ~177 recursive `fib` calls over 0.4 ms before outputting 55 (`0x37`, ASCII `'7'`) on GPIO `uo[7:2]` (`110111`) and UART `uo[0]` and halting (`uo[1]` high) at 7.4 ms.
 
 ---
-
-## Chip Layout & Roadmap
-
-![](docs/layout.png)
-
-- **Current:** Dual `512x8` GF180MCU SRAM macros (`1024 B` total on-chip memory).
 
 ## FPGA Testing
 All tests were run on [iCE40UP5K FPGA emulation boards](https://tinytapeout.fpgas.online) online.

@@ -104,7 +104,7 @@ def main():
     parser.add_argument("png")
     parser.add_argument("--name", required=True, help="cell and macro name")
     parser.add_argument(
-        "--pixel", type=float, default=2.0, help="pixel size in um"
+        "--pixel", type=float, default=1.0, help="pixel size in um (1.0 um default; use a 260x164 PNG for a 260x164 um macro)"
     )
     parser.add_argument(
         "--layer", type=int, required=True, help="GDS layer of the art metal"
@@ -134,8 +134,8 @@ def main():
     parser.add_argument(
         "--bridge-width",
         type=float,
-        default=0.32,
-        help="width in um of bridges added at diagonal-only pixel contacts",
+        default=0.50,
+        help="width in um of bridges added at diagonal-only pixel contacts (0.50 um default for diagonal DRC margin)",
     )
     parser.add_argument(
         "--no-diagonal-bridges",
@@ -149,10 +149,10 @@ def main():
         sys.exit("--pixel must be greater than zero")
 
     if not args.no_diagonal_bridges:
-        if args.bridge_width < 0.28:
+        if args.bridge_width < 0.45:
             sys.exit(
-                "--bridge-width must be at least 0.28 um for the GF180 "
-                "Metal3 minimum-width rule"
+                "--bridge-width must be at least 0.45 um; narrower square "
+                "bridges can still fail the diagonal Metal3 minimum-width check"
             )
         if args.bridge_width >= args.pixel:
             sys.exit(
