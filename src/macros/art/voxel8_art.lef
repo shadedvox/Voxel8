@@ -10,15 +10,15 @@ MACRO voxel8_art
    CLASS BLOCK ;
    FOREIGN voxel8_art 0 0 ;
    ORIGIN 0 0 ;
-   SIZE 260.000 BY 170.000 ;
+   SIZE 260.000 BY 164.000 ;
    SYMMETRY X Y ;
    OBS
       LAYER Metal1 ;
-         RECT 0.000 0.000 260.000 170.000 ;
+         RECT 0.000 0.000 260.000 164.000 ;
       LAYER Metal2 ;
-         RECT 0.000 0.000 260.000 170.000 ;
+         RECT 0.000 0.000 260.000 164.000 ;
       LAYER Metal3 ;
-         RECT 0.000 0.000 260.000 170.000 ;
+         RECT 0.000 0.000 260.000 164.000 ;
    END
 END voxel8_art
 
