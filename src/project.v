@@ -1,8 +1,10 @@
 `default_nettype none
 
+`ifdef USE_GF180_SRAM
 (* blackbox *)
 module voxel8_art;
 endmodule
+`endif
 
 module tt_um_Voxel8 (
     input  wire [7:0] ui_in,
@@ -269,8 +271,10 @@ module tt_um_Voxel8 (
         .spi_en(sp_en)
     );
 
+`ifdef USE_GF180_SRAM
     (* keep *)
     voxel8_art arty ();
+`endif
 
     wire _unused = &{ena, ui_in, c_addr[15:10], g_otp[7:6], 1'b0};
 
